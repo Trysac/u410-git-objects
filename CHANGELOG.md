@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- The `normalize` template helper is no longer exported.
+
 ### Added
 
 - Implement pure-Python Git object store with loose objects, packfile v2 reader/writer, refs, and CLI.

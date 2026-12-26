@@ -33,13 +33,4 @@ __all__ = [
     "RefUpdateError",
     "TreeChange",
     "__version__",
-    "normalize",
 ]
-
-
-def normalize(text: str) -> str:
-    """Normalize a string by stripping surrounding whitespace and converting to lowercase."""
-    stripped = text.strip()
-    if not stripped:
-        raise ValueError("text must not be empty")
-    return stripped.lower()

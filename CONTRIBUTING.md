@@ -16,8 +16,8 @@ Thanks for helping improve `trysac-git-objects`.
 Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```text
-feat: add strict mode to normalize
-fix: reject tab-only input
+feat: read multi-pack indexes
+fix: reject a truncated pack index
 docs: document error messages
 ```
 

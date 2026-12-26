@@ -56,3 +56,24 @@ def test_conformance_real_git_verify_pack_and_fsck() -> None:
         assert fsck_res.returncode == 0
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+def test_index_is_identical_to_git_index_pack(tmp_path: Path) -> None:
+    """The index written for a pack is byte for byte the one git builds for the same pack."""
+    if not shutil.which("git"):
+        pytest.skip("git CLI not available")
+    repo = tmp_path / "repo"
+    subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
+    store = ObjectStore(repo / ".git")
+    oids = [
+        store.hash_object(b"line %d\n" % i * (i % 40 + 1), "blob", write=True) for i in range(300)
+    ]
+    pack, index, expected = tmp_path / "a.pack", tmp_path / "a.idx", tmp_path / "git.idx"
+    store.write_pack(oids, pack, index)
+    subprocess.run(
+        ["git", "index-pack", "-o", str(expected), str(pack)],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+    )
+    assert index.read_bytes() == expected.read_bytes()
